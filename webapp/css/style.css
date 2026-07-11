@@ -1,0 +1,9 @@
+/* Enter your custom styles here */
+.sapMPage{
+    background-color: #f5f5f5;
+}
+.sapMObjectHeader{
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 10px;
+}

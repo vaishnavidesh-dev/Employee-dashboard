@@ -1,0 +1,64 @@
+<mvc:View
+    controllerName="employeedashboard.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page id="detailPage" title="Employee Details" showNavButton="true" navButtonPress="onNavBack">
+        <content>
+            <f:SimpleForm
+                id="detailForm"
+                editable="false"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+                emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+                columnsXL="2" columnsL="2" columnsM="1">
+
+                <core:Title text="Personal Information"/>
+                <Label text="Full Name"/>
+                <Text text="{employeeModel>fullName}"/>
+
+                <Label text="Employee ID"/>
+                <Text text="{employeeModel>employeeId}"/>
+
+                <Label text="Email"/>
+                <Link text="{employeeModel>email}" href="mailto:{employeeModel>email}"/>
+
+                <Label text="Phone"/>
+                <Text text="{employeeModel>phone}"/>
+
+                <Label text="Location"/>
+                <Text text="{employeeModel>location}"/>
+
+                <core:Title text="Job Information"/>
+                <Label text="Department"/>
+                <Text text="{employeeModel>department}"/>
+
+                <Label text="Designation"/>
+                <Text text="{employeeModel>designation}"/>
+
+                <Label text="Manager"/>
+                <Text text="{employeeModel>manager}"/>
+
+                <Label text="Date of Joining"/>
+                <Text text="{path: 'employeeModel>dateOfJoining', type: 'sap.ui.model.type.Date', formatOptions: {source: {pattern: 'yyyy-MM-dd'}, style: 'medium'}}"/>
+
+                <Label text="Status"/>
+                <ObjectStatus
+                    text="{employeeModel>status}"
+                    state="{path: 'employeeModel>status', formatter: '.formatter.statusState'}"/>
+
+                <Label text="Annual Salary (INR)"/>
+                <Text text="{path: 'employeeModel>salary', type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false}}"/>
+            </f:SimpleForm>
+
+            <Panel headerText="Skills" class="sapUiSmallMargin">
+                <List items="{employeeModel>skills}" showSeparators="None">
+                    <StandardListItem title="{employeeModel>}" icon="sap-icon://accept"/>
+                </List>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>
